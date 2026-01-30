@@ -1,0 +1,54 @@
+{
+  "figma_file_key": "oSNDlloRkATjxNzY8YMSlD",
+  "total_frames": 8,
+  "frames": [
+    {
+      "name": "Welcome-1",
+      "node_id": "7016:184419",
+      "gt_image": "Welcome-1.png",
+      "target_route": "/welcome"
+    },
+    {
+      "name": "Welcome-2",
+      "node_id": "7016:184443",
+      "gt_image": "Welcome-2.png",
+      "target_route": "/welcome"
+    },
+    {
+      "name": "Welcome-3",
+      "node_id": "7743:76253",
+      "gt_image": "Welcome-3.png",
+      "target_route": "/welcome"
+    },
+    {
+      "name": "ProductListing-Category",
+      "node_id": "1912:169169",
+      "gt_image": "ProductListing-Category.png",
+      "target_route": "/shop"
+    },
+    {
+      "name": "ProductListing-Brand",
+      "node_id": "1912:176538",
+      "gt_image": "ProductListing-Brand.png",
+      "target_route": "/shop"
+    },
+    {
+      "name": "ProductDetail-Full",
+      "node_id": "1939:123026",
+      "gt_image": "ProductDetail-Full.png",
+      "target_route": "/product/:id"
+    },
+    {
+      "name": "ProductDetail-Compact",
+      "node_id": "2772:265777",
+      "gt_image": "ProductDetail-Compact.png",
+      "target_route": "/product/:id"
+    },
+    {
+      "name": "ProductDetail-OutOfStock",
+      "node_id": "2898:370585",
+      "gt_image": "ProductDetail-OutOfStock.png",
+      "target_route": "/product/:id"
+    }
+  ]
+}
