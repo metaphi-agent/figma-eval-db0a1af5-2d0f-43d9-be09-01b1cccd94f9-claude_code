@@ -1,8 +1,10 @@
 {
   "session_id": "figma_20260130_063217",
   "created_at": "2026-01-30T06:32:17.881109+00:00",
-  "updated_at": "2026-01-30T06:38:38.692692+00:00",
-  "phase": "building",
+  "updated_at": "2026-01-30T06:41:34.092338+00:00",
+  "phase": "complete",
   "figma_file_key": "oSNDlloRkATjxNzY8YMSlD",
-  "preview_url": "https://ta-01kg6syr3f968388x3g06pkaa0-5173.wo-gm91caiigo9gscr25282iww77.w.modal.host"
+  "preview_url": "https://ta-01kg6syr3f968388x3g06pkaa0-5173.wo-gm91caiigo9gscr25282iww77.w.modal.host",
+  "dist_path": "/figma-claude/claude-sonnet-4-5-20250929/db0a1af5-2d0f-43d9-be09-01b1cccd94f9/dist",
+  "completed_at": "2026-01-30T06:41:34.092362+00:00"
 }
