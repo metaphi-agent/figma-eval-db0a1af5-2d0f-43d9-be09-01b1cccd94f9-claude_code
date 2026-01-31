@@ -66,40 +66,57 @@ const MOCK_PRODUCTS = [
 
 export function Shop({ onProductClick }: { onProductClick?: (id: string) => void }) {
   const [showFilters, setShowFilters] = useState(false);
+  const [showSort, setShowSort] = useState(false);
 
   return (
     <div className="min-h-screen bg-white-pure pb-20">
-      <Header title="Shop" showBack={false} />
+      {/* Header with category and count */}
+      <div className="sticky top-0 bg-white-pure border-b border-charcoal-10 px-4 py-3 z-40">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <button className="w-6 h-6 flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <h1 className="text-base font-semibold text-charcoal-500">Tableware</h1>
+          </div>
+          <span className="text-sm text-charcoal-100">{MOCK_PRODUCTS.length} items</span>
+        </div>
+      </div>
 
-      {/* Filter Bar */}
-      <div className="sticky top-[57px] bg-white-pure border-b border-charcoal-10 px-4 py-3 z-30">
-        <div className="flex items-center gap-3">
+      {/* Filter Bar with pill buttons */}
+      <div className="sticky top-[56px] bg-white-pure px-4 py-3 z-30">
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+          <button
+            onClick={() => setShowSort(!showSort)}
+            className="flex items-center gap-2 px-4 py-2 bg-white-off rounded-full text-sm font-semibold text-charcoal-500 whitespace-nowrap transition-colors hover:bg-charcoal-10"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 6h18M7 12h10M11 18h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+            Sort
+          </button>
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 px-4 py-2 bg-white-pure border border-charcoal-10 rounded-lg text-sm font-semibold text-charcoal-500"
+            className="flex items-center gap-2 px-4 py-2 bg-white-off rounded-full text-sm font-semibold text-charcoal-500 whitespace-nowrap transition-colors hover:bg-charcoal-10"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             Filter
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 bg-white-pure border border-charcoal-10 rounded-lg text-sm font-semibold text-charcoal-500">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-            Sort
+          <button className="px-4 py-2 bg-white-off rounded-full text-sm font-semibold text-charcoal-500 whitespace-nowrap transition-colors hover:bg-charcoal-10">
+            Colour
+          </button>
+          <button className="px-4 py-2 bg-white-off rounded-full text-sm font-semibold text-charcoal-500 whitespace-nowrap transition-colors hover:bg-charcoal-10">
+            Price
           </button>
         </div>
       </div>
 
       {/* Product Grid */}
       <div className="px-4 py-6">
-        <div className="mb-4">
-          <p className="text-sm text-charcoal-50">
-            {MOCK_PRODUCTS.length} products
-          </p>
-        </div>
-
         <div className="grid grid-cols-2 gap-4 mb-6">
           {MOCK_PRODUCTS.map((product) => (
             <ProductCard
@@ -110,10 +127,23 @@ export function Shop({ onProductClick }: { onProductClick?: (id: string) => void
           ))}
         </div>
 
-        <div className="flex justify-center">
-          <Button variant="secondary" size="md">
-            Load More
-          </Button>
+        {/* Collections You Might Like */}
+        <div className="mt-8 bg-gradient-to-b from-white-off to-accent-blush rounded-2xl p-6">
+          <h3 className="text-base font-semibold text-charcoal-500 mb-4">
+            Collections you might like
+          </h3>
+          <div className="flex gap-4 overflow-x-auto scrollbar-hide">
+            {['Vases we love', 'The essentials', 'Trending now'].map((collection, index) => (
+              <div
+                key={collection}
+                className="flex-shrink-0 w-40 h-40 bg-white-pure rounded-xl overflow-hidden"
+              >
+                <div className="w-full h-full flex items-center justify-center text-xs text-charcoal-50">
+                  {collection}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

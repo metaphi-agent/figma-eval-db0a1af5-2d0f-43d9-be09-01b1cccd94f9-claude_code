@@ -3,30 +3,40 @@ import { Header, Button } from '../components';
 
 const PRODUCT_DETAILS = {
   id: '1',
-  title: 'Modern Sofa Set with Cushions',
-  brand: 'Oker Living',
+  title: 'Jaipur rugs',
+  collection: 'Cascade - Ebony Ballet Natural white',
+  brand: 'Jaipur Rugs',
+  rating: 4.8,
+  reviews: 134,
   price: 45000,
   originalPrice: 52000,
   images: [
-    'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
-    'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800',
-    'https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800'
+    'https://images.unsplash.com/photo-1600166898405-da9535204843?w=800',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800',
+    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800'
   ],
-  colors: ['Beige', 'Charcoal', 'Navy'],
-  description: 'A contemporary sofa set that combines comfort and style. Handcrafted with premium fabric and solid wood frame, this piece is built to last while adding elegance to your living space.',
+  colors: [
+    { name: 'Natural White', hex: '#F5F5DC' },
+    { name: 'Charcoal', hex: '#4A4A4A' },
+    { name: 'Beige', hex: '#C4A77D' },
+    { name: 'Blue', hex: '#5B7C99' }
+  ],
+  sizes: ['5x8 ft', '5x10 ft', '7x10 ft', '8.10x12 ft', '9.7'],
+  description: 'A contemporary rug that combines traditional craftsmanship with modern design. Handwoven with premium materials, this piece is built to last while adding elegance to your living space.',
   features: [
-    'Premium upholstery fabric',
-    'Solid wood frame construction',
-    'High-density foam cushions',
-    'Easy to clean and maintain'
+    { icon: 'check', text: 'Premium quality' },
+    { icon: 'leaf', text: 'Eco-friendly materials' },
+    { icon: 'truck', text: 'Free shipping' },
+    { icon: 'shield', text: '1 year warranty' }
   ],
-  shipping: 'Free delivery in 5-7 business days',
+  shipping: 'Usually ships in 2 days. Check expected delivery date at checkout.',
   returns: '30-day easy returns'
 };
 
 export function ProductDetail({ onBack }: { onBack?: () => void }) {
   const [currentImage, setCurrentImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState(0);
+  const [selectedSize, setSelectedSize] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
@@ -72,12 +82,21 @@ export function ProductDetail({ onBack }: { onBack?: () => void }) {
       <div className="px-4 py-6 space-y-6">
         {/* Title and Price */}
         <div>
-          <p className="text-xs text-charcoal-50 uppercase tracking-wide mb-1">
-            {PRODUCT_DETAILS.brand}
-          </p>
-          <h1 className="text-xl font-semibold text-charcoal-500 mb-3">
+          <h1 className="text-xl font-semibold text-charcoal-500 mb-1">
             {PRODUCT_DETAILS.title}
           </h1>
+          <p className="text-sm text-charcoal-100 mb-2">
+            {PRODUCT_DETAILS.collection}
+          </p>
+          <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFB800" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span className="text-sm font-semibold text-charcoal-500">{PRODUCT_DETAILS.rating}</span>
+              <span className="text-sm text-charcoal-50">({PRODUCT_DETAILS.reviews})</span>
+            </div>
+          </div>
           <div className="flex items-center gap-3">
             <span className="text-2xl font-bold text-charcoal-500">
               ₹{PRODUCT_DETAILS.price.toLocaleString()}
@@ -85,32 +104,69 @@ export function ProductDetail({ onBack }: { onBack?: () => void }) {
             <span className="text-lg text-charcoal-50 line-through">
               ₹{PRODUCT_DETAILS.originalPrice.toLocaleString()}
             </span>
-            <span className="bg-accent-yellow text-charcoal-500 text-xs font-semibold px-2 py-1 rounded">
-              {Math.round(((PRODUCT_DETAILS.originalPrice - PRODUCT_DETAILS.price) / PRODUCT_DETAILS.originalPrice) * 100)}% OFF
-            </span>
           </div>
+          <button className="mt-2 text-sm font-semibold text-accent-yellow bg-accent-blush px-3 py-1 rounded">
+            Copy coupon
+          </button>
         </div>
 
         {/* Color Selection */}
         <div>
           <h3 className="text-sm font-semibold text-charcoal-500 mb-3">
-            Color: {PRODUCT_DETAILS.colors[selectedColor]}
+            Colour: {PRODUCT_DETAILS.colors[selectedColor].name}
           </h3>
-          <div className="flex gap-3">
+          <div className="flex gap-2">
             {PRODUCT_DETAILS.colors.map((color, index) => (
               <button
-                key={color}
+                key={color.name}
                 onClick={() => setSelectedColor(index)}
-                className={`w-12 h-12 rounded-full border-2 transition-all ${
+                className={`w-10 h-10 rounded-md border-2 transition-all ${
                   index === selectedColor
-                    ? 'border-charcoal-500 scale-110'
+                    ? 'border-charcoal-500'
                     : 'border-charcoal-10'
                 }`}
-                style={{
-                  background: index === 0 ? '#F5DEB3' : index === 1 ? '#666666' : '#1E3A8A'
-                }}
-                aria-label={`Select ${color}`}
+                style={{ backgroundColor: color.hex }}
+                aria-label={`Select ${color.name}`}
               />
+            ))}
+          </div>
+        </div>
+
+        {/* Size Selection */}
+        <div>
+          <h3 className="text-sm font-semibold text-charcoal-500 mb-3">
+            Size: {PRODUCT_DETAILS.sizes[selectedSize]}
+          </h3>
+          <div className="flex gap-2 flex-wrap">
+            {PRODUCT_DETAILS.sizes.map((size, index) => (
+              <button
+                key={size}
+                onClick={() => setSelectedSize(index)}
+                className={`px-4 py-2 rounded-md border text-sm font-semibold transition-all ${
+                  index === selectedSize
+                    ? 'border-charcoal-500 bg-charcoal-500 text-white-pure'
+                    : 'border-charcoal-10 text-charcoal-500 hover:border-charcoal-30'
+                }`}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Product Details with Icons */}
+        <div className="bg-white-off rounded-lg p-4">
+          <h3 className="text-sm font-semibold text-charcoal-500 mb-3">Product details</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {PRODUCT_DETAILS.features.map((feature) => (
+              <div key={feature.text} className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-white-pure flex items-center justify-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <span className="text-xs text-charcoal-500">{feature.text}</span>
+              </div>
             ))}
           </div>
         </div>
@@ -151,7 +207,47 @@ export function ProductDetail({ onBack }: { onBack?: () => void }) {
           </p>
         </div>
 
-        {/* Expandable Sections */}
+        {/* See how the product is styled */}
+        <div>
+          <h3 className="text-base font-semibold text-charcoal-500 mb-4">
+            See how the product is styled
+          </h3>
+          <div className="grid grid-cols-2 gap-3">
+            {[1, 2, 3, 4].map((item) => (
+              <div
+                key={item}
+                className="aspect-square bg-white-off rounded-lg overflow-hidden"
+              >
+                <img
+                  src={`https://images.unsplash.com/photo-${1600166898405 + item * 1000}?w=400&q=80`}
+                  alt={`Styled ${item}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Shipping Info */}
+        <div className="bg-white-off rounded-lg p-4">
+          <h3 className="text-sm font-semibold text-charcoal-500 mb-2">Shipping and delivery</h3>
+          <div className="flex gap-3">
+            <input
+              type="text"
+              placeholder="Enter pincode"
+              className="flex-1 px-3 py-2 border border-charcoal-10 rounded-md text-sm"
+            />
+            <button className="px-4 py-2 bg-charcoal-500 text-white-pure rounded-md text-sm font-semibold">
+              Check
+            </button>
+          </div>
+          <p className="text-xs text-charcoal-100 mt-2">
+            {PRODUCT_DETAILS.shipping}
+          </p>
+        </div>
+
+        {/* More Information - Expandable */}
         <div className="space-y-2">
           {[
             { id: 'shipping', title: 'Shipping & Delivery', content: PRODUCT_DETAILS.shipping },

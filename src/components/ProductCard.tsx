@@ -7,6 +7,8 @@ interface ProductCardProps {
   price: number;
   originalPrice?: number;
   onSale?: boolean;
+  showCarousel?: boolean;
+  carouselCount?: number;
   onFavorite?: () => void;
   onClick?: () => void;
 }
@@ -18,6 +20,8 @@ export function ProductCard({
   price,
   originalPrice,
   onSale = false,
+  showCarousel = true,
+  carouselCount = 5,
   onFavorite,
   onClick
 }: ProductCardProps) {
@@ -32,7 +36,7 @@ export function ProductCard({
         />
         {onSale && (
           <div className="absolute top-2 left-2 bg-accent-yellow text-charcoal-500 text-xs font-semibold px-2 py-1 rounded">
-            Sale
+            New
           </div>
         )}
         <button
@@ -47,6 +51,19 @@ export function ProductCard({
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" strokeWidth="1.5"/>
           </svg>
         </button>
+        {/* Carousel Indicators */}
+        {showCarousel && (
+          <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1">
+            {Array.from({ length: carouselCount }).map((_, index) => (
+              <div
+                key={index}
+                className={`w-1.5 h-1.5 rounded-full ${
+                  index === 0 ? 'bg-white-pure' : 'bg-white-pure/40'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="space-y-1">
