@@ -1,0 +1,63 @@
+{
+  "colors": {
+    "primary": {
+      "mango-20": "#FFF5E6",
+      "mango-100": "#F5A623",
+      "rust-20": "#FFF0EB",
+      "rust-100": "#C85A3C",
+      "blush-pink": "#FFF5F3"
+    },
+    "greyscale": {
+      "charcoal-5": "#F5F5F5",
+      "charcoal-10": "#E8E8E8",
+      "charcoal-30": "#B3B3B3",
+      "charcoal-50": "#808080",
+      "charcoal-100": "#1A1A1A",
+      "white": "#FFFFFF"
+    },
+    "secondary": {
+      "orange-10": "#FFF3E6",
+      "orange-100": "#FF8C00",
+      "purple-10": "#F3E6FF",
+      "purple-100": "#8B5CF6",
+      "green-10": "#E6F7F0",
+      "green-100": "#10B981"
+    },
+    "alerts": {
+      "success": "#10B981",
+      "loading": "#F5A623",
+      "critical": "#EF4444"
+    }
+  },
+  "typography": {
+    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    "sizes": {
+      "xxs": { "size": "10px", "lineHeight": "14px" },
+      "xs": { "size": "12px", "lineHeight": "16px" },
+      "small": { "size": "13px", "lineHeight": "18px" },
+      "bodySmall": { "size": "14px", "lineHeight": "20px" },
+      "body": { "size": "16px", "lineHeight": "24px" },
+      "large": { "size": "18px", "lineHeight": "26px" },
+      "xl": { "size": "24px", "lineHeight": "32px" }
+    },
+    "weights": {
+      "regular": 400,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "2xl": "32px"
+  },
+  "borderRadius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "full": "9999px"
+  }
+}
